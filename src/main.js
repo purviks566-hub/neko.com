@@ -40,8 +40,8 @@ const ALL_LANGS = [
   ['Yiddish', 'איך האב דיך ליב'], ['Corsican', 'Ti tengu caru'], ['Frisian', 'Ik hâld fan dy'],
   ['Quechua', 'Munakuyki'], ['Guarani', 'Rohayhu'],
 ];
-// default: one phrase; add ?langs to the URL for the multi-language version
-const MULTI = new URLSearchParams(location.search).has('langs');
+// default: all languages; add ?single to the URL for the single-phrase version
+const MULTI = !new URLSearchParams(location.search).has('single');
 const PHRASES = MULTI ? ALL_LANGS : [['English', 'i love u darling']];
 if (!MULTI) document.getElementById('lg').remove();
 const SENTENCES = 12000;           // instances on screen
